@@ -137,6 +137,9 @@ h1{font-size:26px}
         <label class="meio">Categoria<select id="cat"><option>Casa</option><option>Cozinha</option><option>Bem-estar</option><option>Organização</option></select></label>
         <label id="campoNova" hidden>Nome da nova categoria<input id="novaCat" maxlength="24" placeholder="Ex.: Decoração"></label>
         <label class="meio">Preço<input id="preco" inputmode="numeric" placeholder="R$ 89,90" required></label>
+        <label class="meio">Medidas (opcional)<input id="medidas" maxlength="40" placeholder="Ex.: 30 x 20 x 15 cm"></label>
+        <label class="meio">Material (opcional)<input id="material" maxlength="40" placeholder="Ex.: Vidro e bambu"></label>
+        <label>Voltagem (só para elétricos)<input id="voltagem" maxlength="20" placeholder="Ex.: Bivolt"></label>
         <h2 class="passo"><b>3</b>Leve até a loja</h2>
         <label>Link de afiliado<input id="link" type="url" pattern="https://.*" placeholder="https://" required><small>É para onde o cliente vai ao tocar em "Ver na loja".</small></label>
         <label>Descrição curta<textarea id="texto" maxlength="120" placeholder="Ex.: Luz suave para ler à noite" required></textarea></label>
@@ -291,7 +294,7 @@ function abrirEdicao(p) {
   // espera o reset terminar antes de preencher
   setTimeout(() => {
     editando = JSON.stringify(p);
-    for (const k of ["nome", "cat", "preco", "link", "texto"]) $(k).value = p[k] || "";
+    for (const k of ["nome", "cat", "preco", "link", "texto", "medidas", "material", "voltagem"]) $(k).value = p[k] || "";
     modoFormulario();
     previa();
     mostrarFoto(p.foto);
@@ -385,6 +388,7 @@ $("novo").onsubmit = e => {
     const p = { foto: caminho };
     for (const k of ["nome", "preco", "link", "texto"]) p[k] = $(k).value.trim();
     p.cat = cat;
+    for (const k of ["medidas", "material", "voltagem"]) if ($(k).value.trim()) p[k] = $(k).value.trim();
     if (!p.cat || p.cat === "Todos") throw new Error("Escolha outro nome para a categoria.");
     await carregar();
     if (original) {
