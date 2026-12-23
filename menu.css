@@ -22,3 +22,21 @@
 main{padding-bottom:calc(130px + env(safe-area-inset-bottom))!important}
 }
 @media (prefers-reduced-motion:reduce){.menu-mimo *{transition:none!important}}
+
+/* animação e brilho */
+@media (max-width:760px){
+.mm-centro span{position:relative;box-shadow:0 0 0 1px #c4a15d88,0 0 14px 2px #e6cc8f66;animation:mm-halo 2.4s ease-in-out 3}
+.mm-centro span::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 40%,#fff6d899 50%,transparent 60%) 150% 0/250% 100% no-repeat;animation:mm-reflexo 5s ease-in-out 1s infinite;pointer-events:none}
+.mm-centro span svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.aberto .mm-centro span svg{transform:rotate(90deg) scale(1.1)}
+.aberto .mm-centro span{box-shadow:0 0 0 1px #c4a15d,0 0 22px 6px #e6cc8faa}
+.mm-painel{transition:.3s cubic-bezier(.34,1.4,.64,1)}
+.aberto .mm-grade button{animation:mm-entra .35s ease-out backwards}
+.aberto .mm-grade button:nth-child(2){animation-delay:.05s}
+.aberto .mm-grade button:nth-child(3){animation-delay:.1s}
+.aberto .mm-grade button:nth-child(n+4){animation-delay:.15s}
+}
+@keyframes mm-halo{50%{box-shadow:0 0 0 1px #c4a15d,0 0 24px 8px #e6cc8fbb}}
+@keyframes mm-reflexo{0%{background-position:150% 0}30%,100%{background-position:-50% 0}}
+@keyframes mm-entra{from{opacity:0;transform:translateY(10px) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.menu-mimo *,.mm-centro span::after{animation:none!important}}
