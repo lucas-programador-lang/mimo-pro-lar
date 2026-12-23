@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="guias.css?v=1">
 <link rel="stylesheet" href="cozinha.css?v=3">
-<link rel="stylesheet" href="bemestar.css?v=1">
+<link rel="stylesheet" href="bemestar.css?v=2">
 <link rel="stylesheet" href="organizacao.css?v=1">
 <link rel="stylesheet" href="casa.css?v=1">
 <style>
@@ -57,9 +57,21 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <rect x="8" y="236" width="414" height="18" rx="6" fill="#c6a15b"/><rect x="24" y="254" width="382" height="80" fill="#e6cc8f"/><path d="M151 254v80M279 254v80" stroke="#c6a15b" stroke-width="4"/><g stroke="#163b2b" stroke-width="6" stroke-linecap="round"><path d="M72 276h32M199 276h32M326 276h32"/></g>
 <path d="M322 236l-8-40h52l-8 40z" fill="#fdf9ef"/><path d="M340 196c-24-8-30-30-24-44 20 4 28 24 24 44zm0 0c20-6 32-28 28-44-20 4-32 22-28 44z" fill="#8fae7e"/></svg>
 </header>
-<header class="be be-caixa be-topo">
-<div><h1>Achados para o seu bem-estar</h1><p>Um momento só seu.</p></div>
-<svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3 15 3 9a4.5 4.5 0 019-2 4.5 4.5 0 019 2c0 6-9 11-9 11z"/></svg>
+<header class="be be-topo">
+<div>
+<h1>Um momento só seu</h1>
+<p>Achados para o seu bem-estar, para desacelerar em casa.</p>
+<button type="button" id="verBemestar">Ver o achado</button>
+</div>
+<svg viewBox="0 0 430 340" aria-hidden="true" class="be-cena">
+<rect x="20" y="20" width="390" height="286" rx="24" fill="#fdf1cf"/><g stroke="#e6cc8f" stroke-width="2"><path d="M60 20v200"/><path d="M105 20v200"/><path d="M150 20v200"/><path d="M195 20v200"/><path d="M240 20v200"/><path d="M285 20v200"/><path d="M330 20v200"/><path d="M375 20v200"/><path d="M20 65h390"/><path d="M20 110h390"/><path d="M20 155h390"/><path d="M20 200h390"/></g>
+<circle cx="92" cy="86" r="38" fill="#163b2b" stroke="#c6a15b" stroke-width="6"/><path d="M106 66a18 18 0 1 0 10 28 16 16 0 0 1-10-28z" fill="#e6cc8f"/>
+<path d="M242 92h150" stroke="#c6a15b" stroke-width="7" stroke-linecap="round"/><path d="M262 92h46v62h-46z" fill="#d27a62"/><path d="M262 138h46" stroke="#fdf9ef" stroke-width="5"/><path d="M340 62h18v30h-18z" fill="#8fae7e"/><path d="M366 70h16v22h-16z" fill="#163b2b"/>
+<g fill="#fdf9ef" stroke="#c6a15b" stroke-width="2"><circle cx="132" cy="206" r="20"/><circle cx="166" cy="194" r="29"/><circle cx="208" cy="208" r="23"/><circle cx="244" cy="198" r="27"/><circle cx="282" cy="210" r="19"/><circle cx="196" cy="146" r="9"/><circle cx="222" cy="122" r="6"/><circle cx="178" cy="112" r="4"/></g>
+<path d="M74 216h282v18a62 62 0 0 1-62 62H136a62 62 0 0 1-62-62z" fill="#d27a62"/><rect x="62" y="210" width="306" height="16" rx="8" fill="#c6a15b"/><path d="M122 292l-14 24M308 292l14 24" stroke="#8a6a2c" stroke-width="10" stroke-linecap="round"/>
+<path d="M346 210v-42a19 19 0 0 0-38 0" stroke="#8a6a2c" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g fill="#163b2b"><rect x="30" y="274" width="20" height="44" rx="4"/><rect x="56" y="290" width="18" height="28" rx="4"/></g><path d="M40 270c-9-10 0-20 0-25 0 5 9 15 0 25zM65 286c-8-9 0-18 0-22 0 4 8 13 0 22z" fill="#d9a441"/>
+<path d="M370 318l-7-36h44l-7 36z" fill="#c6a15b"/><path d="M385 282c-22-8-28-30-22-44 18 4 26 24 22 44zm0 0c20-6 30-28 26-44-20 4-30 22-26 44z" fill="#8fae7e"/><path d="M8 320h414" stroke="#e6cc8f" stroke-width="5" stroke-linecap="round"/></svg>
 </header>
 <header class="og og-topo">
 <div>
@@ -138,12 +150,13 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <div class="be">
 <h2 class="be-titulo">Antes de escolher</h2>
 <ul class="be-dicas">
-<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><b>Modo de uso</b>Fácil de usar na rotina</li>
-<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><b>Voltagem</b>127 V, 220 V ou bivolt</li>
-<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg><b>Limpeza</b>Como higienizar</li>
-<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.500-2-8-5-8-10V6z"/></svg><b>Segurança</b>Avisos do fabricante</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 25l10 10 22-22"/></svg><b>Modo de uso</b>Fácil de usar na rotina</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 4L10 28h13l-2 16 17-24H25z"/></svg><b>Voltagem</b>127 V, 220 V ou bivolt</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6s14 16 14 25a14 14 0 0 1-28 0C10 22 24 6 24 6z"/></svg><b>Limpeza</b>Como higienizar</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 6v11c0 10-7 17-15 21-8-4-15-11-15-21V11z"/></svg><b>Segurança</b>Avisos do fabricante</li>
 </ul>
-<div class="be-caixa be-veja"><h2>Veja também</h2><div>
+<p class="be-dica"><strong>Dica:</strong> guarde a nota fiscal e o manual para consultas e trocas.</p>
+<div class="be-veja"><h2>Veja também</h2><div>
 <button type="button" data-ver="Casa">Casa</button>
 <button type="button" data-ver="Cozinha">Cozinha</button>
 <button type="button" data-ver="Organização">Organização</button>
@@ -279,7 +292,7 @@ if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none
 <script src="script.js?v=2"></script>
 <script src="guias.js?v=1"></script>
 <script src="cozinha.js?v=2"></script>
-<script src="bemestar.js?v=1"></script>
+<script src="bemestar.js?v=2"></script>
 <script src="organizacao.js?v=1"></script>
 <script src="casa.js?v=1"></script>
 <script>document.getElementById("explorar").onclick = () => document.getElementById("achados").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });</script>
