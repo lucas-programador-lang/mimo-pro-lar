@@ -7,6 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="guias.css?v=1">
 <style>
 dialog{width:min(520px,92vw);max-height:85vh;border:1px solid #c6a15b;border-radius:20px;padding:26px;background:#fdf9ef;color:#263320;font-family:Inter,sans-serif;line-height:1.6}
 dialog::backdrop{background:rgba(16,41,30,.7)}
@@ -30,15 +31,51 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <button data-cat="Bem-estar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S3 15 3 9a4.5 4.5 0 019-2 4.5 4.5 0 019 2c0 6-9 11-9 11z"/></svg>Bem-estar</button>
 <button data-cat="Organização"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg>Organização</button>
 <span class="secao">MAIS</span>
-<a class="item" href="#" data-abrir="guias"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Guias de compra</a>
+<a class="item" href="#guias"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Guias de compra</a>
 <a class="item" href="#" data-abrir="contato"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contato</a>
 <div class="clube"><b>Clube Mimo pro Lar</b><span>Novidades e ofertas direto no seu celular.</span><a href="#" data-abrir="clube">Quero participar</a></div>
 </div></aside>
 
 <main>
+<div id="inicio">
 <h1>Achados escolhidos a dedo para o seu lar</h1>
 <p class="intro">A gente pesquisa e separa o que é bonito e útil. Você escolhe o seu e compra direto na loja parceira.</p>
 <div id="lista"></div>
+</div>
+<section id="guias" class="guias" aria-labelledby="tGuias" hidden>
+<header><h1 id="tGuias" tabindex="-1">Guias de compra</h1><p>Antes de comprar, veja o que vale conferir para o produto combinar com a sua casa.</p></header>
+<div class="colunas">
+<div class="lista-guias">
+<details name="guia" open>
+<summary><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></i><span><strong>Casa</strong><small>Será que cabe?</small></span><svg class="seta" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="dentro"><p>Meça o cantinho onde o produto vai ficar e compare com as medidas informadas na página da loja.</p><h3>O que medir</h3><ul><li><strong>Largura</strong><small>De um lado ao outro</small></li><li><strong>Altura</strong><small>Do chão até o topo</small></li><li><strong>Profundidade</strong><small>Quanto avança da parede</small></li><li><strong>Passagem</strong><small>Portas e corredores livres</small></li></ul><p class="dica"><strong>Dica:</strong> Anote as medidas no celular antes de abrir a loja.</p><button type="button" class="ver" data-ver="Casa">Ver achados de Casa →</button></div>
+</details>
+<details name="guia">
+<summary><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 004 0V3M8 3v18M18 3c-2 1-3 4-3 8h3v10"/></svg></i><span><strong>Cozinha</strong><small>Prático no dia a dia</small></span><svg class="seta" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="dentro"><p>Confira o material e o tamanho. Veja também se pode ir à lava-louças ou ao micro-ondas.</p><h3>O que conferir</h3><ul><li><strong>Material</strong><small>Vidro, inox, plástico…</small></li><li><strong>Tamanho</strong><small>Cabe na pia e no armário</small></li><li><strong>Lava-louças</strong><small>Veja se pode lavar nela</small></li><li><strong>Micro-ondas</strong><small>Veja se pode aquecer</small></li></ul><p class="dica"><strong>Dica:</strong> Pense em quantas pessoas vão usar no dia a dia.</p><button type="button" class="ver" data-ver="Cozinha">Ver achados de Cozinha →</button></div>
+</details>
+<details name="guia">
+<summary><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3 15 3 9a4.5 4.5 0 019-2 4.5 4.5 0 019 2c0 6-9 11-9 11z"/></svg></i><span><strong>Bem-estar</strong><small>Conforto sem surpresas</small></span><svg class="seta" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="dentro"><p>Leia como usar antes de escolher. Se for elétrico, confirme se a voltagem é a mesma da sua casa.</p><h3>Antes de escolher</h3><ul><li><strong>Modo de uso</strong><small>Fácil de usar na rotina</small></li><li><strong>Voltagem</strong><small>127 V, 220 V ou bivolt</small></li><li><strong>Limpeza</strong><small>Como higienizar</small></li><li><strong>Segurança</strong><small>Avisos do fabricante</small></li></ul><p class="dica"><strong>Dica:</strong> Guarde a nota fiscal e o manual para consultas e trocas.</p><button type="button" class="ver" data-ver="Bem-estar">Ver achados de Bem-estar →</button></div>
+</details>
+<details name="guia">
+<summary><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg></i><span><strong>Organização</strong><small>Um lugar para cada coisa</small></span><svg class="seta" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="dentro"><p>Meça a gaveta ou prateleira e conte os itens que vai guardar. Assim fica fácil acertar o tamanho.</p><h3>Como planejar</h3><ul><li><strong>Espaço</strong><small>Largura, altura e fundo</small></li><li><strong>Quantidade</strong><small>Quantos itens guardar</small></li><li><strong>Formato</strong><small>Caixa, cesto ou divisória</small></li><li><strong>Folga</strong><small>Sobra para pegar as coisas</small></li></ul><p class="dica"><strong>Dica:</strong> Separe antes os itens que vão ficar ali.</p><button type="button" class="ver" data-ver="Organização">Ver achados de Organização →</button></div>
+</details>
+</div>
+<div class="fim">
+<h2>Tudo certo para comprar?</h2>
+<p>Uma conferida rápida evita surpresa na entrega. Toque para marcar.</p>
+<label><input type="checkbox"><span><strong>É o produto certo</strong><small>Modelo, cor, tamanho e voltagem escolhidos.</small></span></label>
+<label><input type="checkbox"><span><strong>O valor total está bom</strong><small>Produto, frete e parcelas, se houver.</small></span></label>
+<label><input type="checkbox"><span><strong>A entrega atende você</strong><small>Endereço certo e data prevista para o seu CEP.</small></span></label>
+<label><input type="checkbox"><span><strong>Você sabe como trocar</strong><small>Prazo, condições e canal de atendimento da loja.</small></span></label>
+<div class="barra" aria-hidden="true"><span></span></div>
+<p class="conta" role="status">0 de 4 conferidos</p>
+</div>
+</div>
+<p class="ajuda">Ficou com alguma dúvida? <a href="#" data-abrir="contato">Fale com a gente</a></p>
+</section>
 <footer>Este site contém links de afiliado. Posso receber comissão, sem custo extra para você.</footer>
 </main>
 
@@ -47,17 +84,9 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <button data-cat="Casa">Casa</button>
 <button data-cat="Cozinha">Cozinha</button>
 <button data-cat="Bem-estar">Bem-estar</button>
+<a href="#guias">Guias</a>
 </nav>
 
-<dialog id="guias" aria-labelledby="tGuias">
-<h2 id="tGuias">Guias de compra</h2>
-<h3>Casa</h3><p>Meça o espaço antes de comprar e confira as medidas na página da loja.</p>
-<h3>Cozinha</h3><p>Veja o material, o tamanho e se pode ir à lava-louças ou ao micro-ondas.</p>
-<h3>Bem-estar</h3><p>Leia o modo de uso e, se for elétrico, confira a voltagem.</p>
-<h3>Organização</h3><p>Meça a gaveta ou prateleira e conte o que precisa guardar.</p>
-<h3>Antes de fechar a compra</h3><p>Confira o preço final com frete, o prazo de entrega e as regras de troca.</p>
-<form method="dialog"><button class="fechar">Fechar</button></form>
-</dialog>
 <dialog id="contato" aria-labelledby="tContato">
 <h2 id="tContato">Contato</h2>
 <p>Dúvidas ou sugestões? Fale com a gente.</p>
@@ -117,5 +146,6 @@ extras.forEach(cat => {
 if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none", gridAutoFlow: "column", gridAutoColumns: "minmax(25%, 1fr)", overflowX: "auto" });
 </script>
 <script src="script.js"></script>
+<script src="guias.js?v=1"></script>
 </body>
 </html>
