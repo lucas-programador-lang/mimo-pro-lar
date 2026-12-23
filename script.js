@@ -6,11 +6,11 @@ function mostrar(cat){
     .map(p => `<article>
       <img src="${p.foto}" alt="${p.nome}" loading="lazy">
       <div class="corpo">
-        <small>${p.cat}</small>
+        <small class="tag">${p.cat}</small>
         <h2>${p.nome}</h2>
+        <p class="desc">${p.texto}</p>
         <div class="preco">${p.preco}</div>
-        <a class="comprar" href="${p.link}" target="_blank" rel="sponsored noopener">Ver na loja parceira</a>
-        <details><summary>Conheça os detalhes</summary>${p.texto}</details>
+        <a class="comprar" href="${p.link}" target="_blank" rel="sponsored noopener">Ver oferta na loja</a>
       </div></article>`).join("");
   document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
 }
