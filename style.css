@@ -61,3 +61,13 @@ aside button[aria-pressed=false]:hover,.item:not([aria-current]):hover{backgroun
 aside button[aria-pressed=true]{box-shadow:inset 4px 0 0 var(--ouro),0 6px 16px #0004}
 .clube{border:1px solid #c6a15b55;box-shadow:0 10px 24px #0003}
 @media(max-width:760px){aside{border-bottom:2px solid var(--ouro);border-radius:0 0 24px 24px;box-shadow:0 8px 20px #163b2b26}}
+
+/* Acabamento 2: textura no fundo e menu com mais relevo */
+body{background:radial-gradient(#c6a15b30 1px,transparent 1.6px) 0 0/22px 22px,radial-gradient(1000px 700px at 90% 0,#fdf9ef,transparent 70%),radial-gradient(800px 600px at 20% 100%,#e6cc8f80,transparent 70%),linear-gradient(160deg,#f3ead4,var(--areia) 55%,#e2d0a8);background-attachment:fixed}
+aside{background:radial-gradient(320px 260px at 50% 90px,#e6cc8f33,transparent 70%),radial-gradient(#e6cc8f17 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,#24533e 0,#163b2b 40%,#0c2218 100%);border-right:3px solid var(--ouro);box-shadow:inset -10px 0 24px #0003,8px 0 28px #163b2b33}
+aside button[aria-pressed=true],a.item[aria-current=page]{background:linear-gradient(135deg,#fdf9ef,#e6cc8f);color:var(--verde);box-shadow:0 8px 18px #0005}
+aside button[aria-pressed=false]:hover,.item:not([aria-current]):hover{background:#e6cc8f26}
+.secao{display:flex;align-items:center;gap:10px}
+.secao::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#c6a15b88,transparent)}
+.clube{background:linear-gradient(150deg,#2a5e46,#173d2c);border-color:#c6a15baa}
+@media(max-width:760px){.secao{display:none}aside{border-right:0;border-bottom:3px solid var(--ouro)}}
