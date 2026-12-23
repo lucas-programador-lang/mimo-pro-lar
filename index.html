@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="cozinha.css?v=2">
 <link rel="stylesheet" href="bemestar.css?v=1">
 <link rel="stylesheet" href="organizacao.css?v=1">
+<link rel="stylesheet" href="casa.css?v=1">
 <style>
 dialog{width:min(520px,92vw);max-height:85vh;border:1px solid #c6a15b;border-radius:20px;padding:26px;background:#fdf9ef;color:#263320;font-family:Inter,sans-serif;line-height:1.6}
 dialog::backdrop{background:rgba(16,41,30,.7)}
@@ -62,6 +63,21 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <g fill="#fdf9ef" font-size="19" font-family="Inter,sans-serif"><text x="200" y="308" text-anchor="middle">largura</text><text x="22" y="160" text-anchor="middle" transform="rotate(-90 22 160)">altura</text><text x="380" y="270">fundo</text></g>
 </svg>
 </header>
+<header class="ca ca-topo">
+<div>
+<h1>Sua casa, mais sua</h1>
+<p>Pequenas mudanças que trazem aconchego, sem reforma.</p>
+<button type="button" id="verAchado">Ver o achado</button>
+</div>
+<svg viewBox="0 0 360 340" aria-hidden="true" class="ca-cena" fill="none">
+<path d="M70 310V150a110 110 0 0 1 220 0v160z" fill="#fdf1cf"/><path d="M70 310V150a110 110 0 0 1 220 0v160M180 40v270M70 170h220" stroke="#e6cc8f" stroke-width="6"/>
+<circle cx="232" cy="110" r="22" fill="#d9a441"/>
+<path d="M36 36h60c0 100-20 150-56 180zM324 36h-60c0 100 20 150 56 180z" fill="#d27a62"/><path d="M20 34h320" stroke="#e6cc8f" stroke-width="6" stroke-linecap="round"/>
+<path d="M96 262v-34a22 22 0 0 1 22-22h124a22 22 0 0 1 22 22v34z" fill="#c6a15b"/><rect x="72" y="244" width="216" height="52" rx="20" fill="#e6cc8f"/><path d="M98 296v18M262 296v18" stroke="#e6cc8f" stroke-width="8" stroke-linecap="round"/>
+<rect x="110" y="222" width="48" height="36" rx="10" fill="#fdf9ef" transform="rotate(-8 134 240)"/><rect x="204" y="222" width="48" height="36" rx="10" fill="#d27a62" transform="rotate(8 228 240)"/>
+<path d="M304 314l-8-42h40l-8 42z" fill="#d27a62"/><path d="M316 272c0-36-14-52-34-58 0 30 14 50 34 58zm0 0c2-32 18-52 34-56 0 30-12 48-34 56z" fill="#8fae7e"/>
+<path d="M6 316h348" stroke="#e6cc8f" stroke-width="4" stroke-linecap="round"/></svg>
+</header>
 <header class="destaque">
 <div>
 <h1>Achados escolhidos a dedo para o seu lar</h1>
@@ -79,6 +95,21 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <button data-cat="Organização" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg>Organização</button>
 </div>
 <div id="lista"></div>
+<div class="ca">
+<h2 class="ca-titulo">Antes de escolher</h2>
+<ul class="ca-dicas">
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24h40M4 24l8-8M4 24l8 8M44 24l-8-8M44 24l-8 8"/></svg><b>Largura</b>De um lado ao outro</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4v40M24 4l-8 8M24 4l8 8M24 44l-8-8M24 44l8-8"/></svg><b>Altura</b>Do chão até o topo</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18h22v22H8zM8 18l10-10h22L30 18M40 8v22L30 40"/></svg><b>Profundidade</b>Quanto avança da parede</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44V6h28v38M4 44h40M31 25v2"/></svg><b>Passagem</b>Portas e corredores livres</li>
+</ul>
+<p class="ca-dica"><strong>Dica:</strong> anote as medidas no celular antes de abrir a loja.</p>
+<div class="ca-veja"><h2>Veja também</h2><div>
+<button type="button" data-ver="Cozinha">Cozinha</button>
+<button type="button" data-ver="Bem-estar">Bem-estar</button>
+<button type="button" data-ver="Organização">Organização</button>
+</div></div>
+</div>
 <div class="og">
 <h2 class="og-titulo" id="medidas">Antes de escolher</h2>
 <ul class="og-medidas">
@@ -239,6 +270,7 @@ if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none
 <script src="cozinha.js?v=1"></script>
 <script src="bemestar.js?v=1"></script>
 <script src="organizacao.js?v=1"></script>
+<script src="casa.js?v=1"></script>
 <script>document.getElementById("explorar").onclick = () => document.getElementById("achados").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });</script>
 </body>
 </html>
