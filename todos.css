@@ -1,0 +1,24 @@
+/* Visual da aba "Todos os achados" (computador e celular) */
+.contagem{display:none}
+.cat-todos .contagem{display:block;margin:-6px 0 16px;font-size:15px}
+.cat-todos #lista{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:20px}
+.cat-todos #lista article{padding:10px;border-radius:24px;border-color:#e3d3aa;background:#fffaf0}
+.cat-todos .moldura{position:relative}
+.cat-todos #lista :is(img,.td-foto){display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;border-radius:16px}
+.cat-todos #lista .td-foto{display:flex;align-items:center;justify-content:center;color:#5d5a45;font-size:14px}
+.cat-todos .moldura .tag{position:absolute;top:10px;left:10px;background:var(--verde);color:var(--card);padding:6px 12px;font-size:13px;font-weight:700}
+.cat-todos #lista .corpo{padding:16px 8px 8px;gap:12px}
+.cat-todos #lista h2{font:600 21px/1.25 'Playfair Display',Georgia,serif;margin:0}
+.cat-todos .desc{font-size:15px;line-height:1.55}
+.cat-todos .ficha{margin:0;font-size:14px}
+.cat-todos .ficha div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #eadfc2}
+.cat-todos .ficha dt{color:#5d5a45}
+.cat-todos .ficha dd{margin:0;text-align:right;font-weight:700}
+.cat-todos #lista .preco{font-size:30px;color:var(--verde)}
+.cat-todos .nota{margin:-10px 0 0;font-size:13px;color:#5d5a45}
+.cat-todos #lista .comprar{border-radius:14px;padding:17px;font-size:16px}
+@media(max-width:760px){
+ .cat-todos #lista{grid-template-columns:minmax(0,1fr);gap:18px}
+ .cat-todos #lista :is(img,.td-foto){aspect-ratio:4/3}
+ .cat-todos #lista h2{font-size:23px}
+}
