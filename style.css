@@ -47,3 +47,7 @@ aside button,.item{display:flex;align-items:center;gap:12px}
 .clube a{background:#d9bd7e;color:#10291e;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:15px}
 @media(max-width:760px){aside button,.item,.secao,.clube{display:none}}
 @media(min-width:761px){aside .fixo{position:static}}
+.marca{gap:4px}
+.nome{display:block;font:400 46px/1.3 'Great Vibes',cursive;white-space:nowrap}
+.nome em{font:inherit;color:var(--ouro-claro)}
+@media(max-width:760px){.marca{padding:0;border:0;gap:10px}.marca svg{width:66px;height:60px}.nome{font-size:40px}.nome em{font-size:inherit}}
