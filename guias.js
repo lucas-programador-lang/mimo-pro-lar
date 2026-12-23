@@ -27,16 +27,45 @@ function abrirCategoria(cat) {
 document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => abrirCategoria(b.dataset.cat));
 document.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => abrirCategoria(b.dataset.ver));
 
-const caixas = paginaGuias.querySelectorAll("input[type=checkbox]");
-const conta = paginaGuias.querySelector(".conta");
-function atualizarConta() {
-  const feitos = [...caixas].filter(c => c.checked).length;
-  const pronto = feitos === caixas.length;
-  conta.textContent = pronto ? "Tudo conferido. Boa compra!" : `${feitos} de ${caixas.length} conferidos`;
-  conta.classList.toggle("pronto", pronto);
-  paginaGuias.querySelector(".barra span").style.width = (feitos / caixas.length * 100) + "%";
+// Guias: todos abertos no computador; no celular e tablet, abrem e fecham ao toque
+const telaLarga = matchMedia("(min-width: 901px)");
+const guias = [...paginaGuias.querySelectorAll("details")];
+function ajustarGuias() {
+  guias.forEach((g, i) => g.open = telaLarga.matches || i === 0);
 }
-caixas.forEach(c => c.onchange = atualizarConta);
+guias.forEach(g => g.querySelector("summary").addEventListener("click", e => {
+  if (telaLarga.matches) e.preventDefault();
+}));
+telaLarga.addEventListener("change", ajustarGuias);
+ajustarGuias();
+
+// Atalhos do topo (usam rolagem para não mudar o endereço #guias)
+paginaGuias.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => {
+  const guia = document.getElementById(b.dataset.ir);
+  guia.open = true;
+  guia.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+
+// Checklist "Tudo certo para comprar?"
+const itens = [...paginaGuias.querySelectorAll(".item-ck")];
+const resultado = paginaGuias.querySelector(".resultado");
+function atualizarConta() {
+  const feitos = itens.filter(b => b.getAttribute("aria-pressed") === "true").length;
+  const faltam = itens.length - feitos;
+  paginaGuias.querySelector(".conta").textContent = faltam ? `${feitos} de ${itens.length} conferidos` : "Tudo conferido. Boa compra!";
+  resultado.querySelector("strong").textContent = !faltam ? "Pode comprar com tranquilidade." : faltam === 1 ? "Falta só 1 item." : `Faltam ${faltam} itens.`;
+  resultado.querySelector("span").textContent = faltam ? "Marque o que você já conferiu antes de finalizar." : "Agora é finalizar na loja parceira.";
+  resultado.classList.toggle("pronto", !faltam);
+  paginaGuias.querySelectorAll(".barra span").forEach((s, i) => s.classList.toggle("cheio", i < feitos));
+}
+itens.forEach(b => b.onclick = () => {
+  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+  atualizarConta();
+});
+paginaGuias.querySelector(".limpar-ck").onclick = () => {
+  itens.forEach(b => b.setAttribute("aria-pressed", "false"));
+  atualizarConta();
+};
 atualizarConta();
 
 addEventListener("hashchange", trocarPagina);
