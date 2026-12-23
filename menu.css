@@ -40,3 +40,10 @@ main{padding-bottom:calc(130px + env(safe-area-inset-bottom))!important}
 @keyframes mm-reflexo{0%{background-position:150% 0}30%,100%{background-position:-50% 0}}
 @keyframes mm-entra{from{opacity:0;transform:translateY(10px) scale(.95)}}
 @media (prefers-reduced-motion:reduce){.menu-mimo *,.mm-centro span::after{animation:none!important}}
+
+/* bordas brilhantes */
+@media (max-width:760px){
+.mm-barra,.mm-painel{border-color:#e0bd6a;box-shadow:0 0 0 1px #fff3c4 inset,0 0 14px 2px #e6c06a99,0 12px 28px #0d241933}
+.menu-mimo .mm-grade button{border-color:#e0bd6a;box-shadow:0 0 0 1px #fff6d6 inset,0 0 9px #e6c06a77}
+.menu-mimo .mm-grade button[aria-pressed=true]{border-color:#173a2a}
+}
