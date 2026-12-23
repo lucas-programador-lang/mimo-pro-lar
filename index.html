@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="guias.css?v=1">
+<link rel="stylesheet" href="cozinha.css?v=1">
 <style>
 dialog{width:min(520px,92vw);max-height:85vh;border:1px solid #c6a15b;border-radius:20px;padding:26px;background:#fdf9ef;color:#263320;font-family:Inter,sans-serif;line-height:1.6}
 dialog::backdrop{background:rgba(16,41,30,.7)}
@@ -38,6 +39,11 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 
 <main>
 <div id="inicio">
+<header class="cz cz-topo">
+<h1>Achados para a cozinha</h1>
+<p>Itens para deixar o preparo mais prático e a mesa mais bonita.</p>
+<svg width="200" height="100" viewBox="0 0 260 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 62h100v42a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14zM8 72h12M120 72h12M16 52h108M60 52V42h20v10M55 28c-6-8 6-12 0-20M85 28c-6-8 6-12 0-20M175 118V62M160 16v30c0 22 30 22 30 0V16M175 16v34M225 118V68M225 68c-20 0-20-56 0-56s20 56 0 56z"/></svg>
+</header>
 <header class="destaque">
 <div>
 <h1>Achados escolhidos a dedo para o seu lar</h1>
@@ -55,6 +61,20 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <button data-cat="Organização" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg>Organização</button>
 </div>
 <div id="lista"></div>
+<div class="cz">
+<h2>Antes de escolher</h2>
+<ul class="cz-dicas">
+<li><b>Material</b>Vidro, inox ou plástico</li>
+<li><b>Tamanho</b>Cabe na pia e no armário</li>
+<li><b>Lava-louças</b>Veja se pode lavar nela</li>
+<li><b>Micro-ondas</b>Veja se pode aquecer</li>
+</ul>
+<div class="cz-veja"><h2>Veja também</h2><div>
+<button type="button" data-ver="Casa">Casa</button>
+<button type="button" data-ver="Bem-estar">Bem-estar</button>
+<button type="button" data-ver="Organização">Organização</button>
+</div></div>
+</div>
 <h2 class="titulo">Como funciona</h2>
 <ol class="passos">
 <li><b>1</b><div><strong>Escolha</strong><p>Navegue pelas categorias e encontre o seu.</p></div></li>
@@ -168,6 +188,7 @@ if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none
 </script>
 <script src="script.js?v=2"></script>
 <script src="guias.js?v=1"></script>
+<script src="cozinha.js?v=1"></script>
 <script>document.getElementById("explorar").onclick = () => document.getElementById("achados").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });</script>
 </body>
 </html>
