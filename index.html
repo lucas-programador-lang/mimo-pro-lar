@@ -6,7 +6,7 @@
 <title>Mimo pro Lar | Achados para o seu lar</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="guias.css?v=1">
 <style>
 dialog{width:min(520px,92vw);max-height:85vh;border:1px solid #c6a15b;border-radius:20px;padding:26px;background:#fdf9ef;color:#263320;font-family:Inter,sans-serif;line-height:1.6}
@@ -38,9 +38,29 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 
 <main>
 <div id="inicio">
+<header class="destaque">
+<div>
 <h1>Achados escolhidos a dedo para o seu lar</h1>
-<p class="intro">A gente pesquisa e separa o que é bonito e útil. Você escolhe o seu e compra direto na loja parceira.</p>
+<p>Seleção de itens bonitos e úteis para cada canto. Escolha o seu e compre direto na loja parceira.</p>
+<button type="button" id="explorar">Explorar os achados</button>
+</div>
+<svg width="170" height="170" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+</header>
+<h2 class="titulo" id="achados">O que você quer renovar?</h2>
+<div class="filtros">
+<button data-cat="Todos" aria-pressed="true">Todos</button>
+<button data-cat="Casa" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Casa</button>
+<button data-cat="Cozinha" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 004 0V3M8 3v18M18 3c-2 1-3 4-3 8h3v10"/></svg>Cozinha</button>
+<button data-cat="Bem-estar" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3 15 3 9a4.5 4.5 0 019-2 4.5 4.5 0 019 2c0 6-9 11-9 11z"/></svg>Bem-estar</button>
+<button data-cat="Organização" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg>Organização</button>
+</div>
 <div id="lista"></div>
+<h2 class="titulo">Como funciona</h2>
+<ol class="passos">
+<li><b>1</b><div><strong>Escolha</strong><p>Navegue pelas categorias e encontre o seu.</p></div></li>
+<li><b>2</b><div><strong>Confira</strong><p>Veja medidas, material e voltagem no guia.</p></div></li>
+<li><b>3</b><div><strong>Compre</strong><p>Confira preço e frete e finalize na loja.</p></div></li>
+</ol>
 </div>
 <section id="guias" class="guias" aria-labelledby="tGuias" hidden>
 <header><h1 id="tGuias" tabindex="-1">Guias de compra</h1><p>Antes de comprar, veja o que vale conferir para o produto combinar com a sua casa.</p></header>
@@ -142,10 +162,12 @@ extras.forEach(cat => {
   b.setAttribute("aria-pressed", "false");
   menuLateral.insertBefore(b, marcoMais);
   menuCelular.append(b.cloneNode(true));
+  document.querySelector(".filtros").append(b.cloneNode(true));
 });
 if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none", gridAutoFlow: "column", gridAutoColumns: "minmax(25%, 1fr)", overflowX: "auto" });
 </script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 <script src="guias.js?v=1"></script>
+<script>document.getElementById("explorar").onclick = () => document.getElementById("achados").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });</script>
 </body>
 </html>
