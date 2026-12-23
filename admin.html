@@ -135,6 +135,7 @@ h1{font-size:26px}
         <h2 class="passo"><b>2</b>Conte sobre o produto</h2>
         <label>Nome do produto<input id="nome" placeholder="Ex.: Luminária de mesa" required></label>
         <label class="meio">Categoria<select id="cat"><option>Casa</option><option>Cozinha</option><option>Bem-estar</option><option>Organização</option></select></label>
+        <label id="campoNova" hidden>Nome da nova categoria<input id="novaCat" maxlength="24" placeholder="Ex.: Decoração"></label>
         <label class="meio">Preço<input id="preco" inputmode="numeric" placeholder="R$ 89,90" required></label>
         <h2 class="passo"><b>3</b>Leve até a loja</h2>
         <label>Link de afiliado<input id="link" type="url" pattern="https://.*" placeholder="https://" required><small>É para onde o cliente vai ao tocar em "Ver na loja".</small></label>
@@ -163,9 +164,7 @@ h1{font-size:26px}
     <header class="faixa"><div><h1>Meus produtos</h1><p id="resumo"></p></div><button type="button" id="irNovo">+ Novo produto</button></header>
     <div class="barra">
       <input id="busca" type="search" aria-label="Buscar produto" placeholder="Buscar pelo nome">
-      <div class="filtros" id="filtros">
-        <button type="button" aria-pressed="true">Todos</button><button type="button" aria-pressed="false">Casa</button><button type="button" aria-pressed="false">Cozinha</button><button type="button" aria-pressed="false">Bem-estar</button><button type="button" aria-pressed="false">Organização</button>
-      </div>
+      <div class="filtros" id="filtros"></div>
     </div>
     <ul id="atuais"></ul>
   </section>
@@ -201,7 +200,39 @@ function criar(tag, classe, texto) {
   return el;
 }
 
+const PADRAO = ["Casa", "Cozinha", "Bem-estar", "Organização"];
+const categorias = () => [...new Set([...PADRAO, ...lista.map(p => p.cat)])];
+
+// devolve a categoria escolhida ou a nova, sem duplicar por causa de maiúsculas
+function categoriaAtual() {
+  if ($("cat").value !== "__nova") return $("cat").value;
+  const nome = $("novaCat").value.trim().replace(/\s+/g, " ");
+  const igual = categorias().find(c => c.toLowerCase() === nome.toLowerCase());
+  return igual || nome.charAt(0).toUpperCase() + nome.slice(1);
+}
+
+function campoNovaCategoria() {
+  const nova = $("cat").value === "__nova";
+  $("campoNova").hidden = !nova;
+  $("novaCat").required = nova;
+}
+
+function montarCategorias() {
+  const escolhida = $("cat").value;
+  $("cat").replaceChildren(...categorias().map(c => new Option(c, c)), new Option("+ Nova categoria", "__nova"));
+  if ([...$("cat").options].some(o => o.value === escolhida)) $("cat").value = escolhida;
+  if (filtro !== "Todos" && !categorias().includes(filtro)) filtro = "Todos";
+  $("filtros").replaceChildren(...["Todos", ...categorias()].map(c => {
+    const b = criar("button", "", c);
+    b.type = "button";
+    b.setAttribute("aria-pressed", c === filtro);
+    b.onclick = () => { filtro = c; desenhar(); };
+    return b;
+  }));
+}
+
 function desenhar() {
+  montarCategorias();
   $("resumo").textContent = lista.length === 1 ? "1 produto na sua vitrine" : lista.length + " produtos na sua vitrine";
   const termo = $("busca").value.trim().toLowerCase();
   const visiveis = lista.filter(p => (filtro === "Todos" || p.cat === filtro) && p.nome.toLowerCase().includes(termo));
@@ -302,15 +333,11 @@ $("navNovo").onclick = () => { if (editando) $("novo").reset(); irPara("Novo"); 
 $("navMeus").onclick = () => irPara("Meus");
 $("irNovo").onclick = () => $("navNovo").click();
 $("busca").addEventListener("input", desenhar);
-for (const b of $("filtros").children) b.onclick = () => {
-  filtro = b.textContent;
-  for (const outro of $("filtros").children) outro.setAttribute("aria-pressed", outro === b);
-  desenhar();
-};
+$("cat").addEventListener("change", campoNovaCategoria);
 
 function previa() {
   $("pNome").textContent = $("nome").value || "Nome do produto";
-  $("pCat").textContent = $("cat").value;
+  $("pCat").textContent = categoriaAtual() || "Nova categoria";
   $("pTexto").textContent = $("texto").value || "A descrição curta aparece aqui.";
   $("pPreco").textContent = $("preco").value || "R$ 89,90";
 }
@@ -329,6 +356,7 @@ $("foto").addEventListener("change", () => {
 $("novo").addEventListener("reset", () => setTimeout(() => {
   editando = null;
   modoFormulario();
+  campoNovaCategoria();
   $("foto").dispatchEvent(new Event("change"));
   previa();
 }));
@@ -346,6 +374,7 @@ $("acesso").onsubmit = e => {
 $("novo").onsubmit = e => {
   e.preventDefault();
   const original = editando;
+  const cat = categoriaAtual();
   executar(e.submitter, async () => {
     const arquivo = $("foto").files[0];
     let caminho = original ? JSON.parse(original).foto : "";
@@ -354,7 +383,9 @@ $("novo").onsubmit = e => {
       await api(caminho, { method: "PUT", body: JSON.stringify({ message: "Nova foto", content: await reduzir(arquivo) }) });
     }
     const p = { foto: caminho };
-    for (const k of ["nome", "cat", "preco", "link", "texto"]) p[k] = $(k).value.trim();
+    for (const k of ["nome", "preco", "link", "texto"]) p[k] = $(k).value.trim();
+    p.cat = cat;
+    if (!p.cat || p.cat === "Todos") throw new Error("Escolha outro nome para a categoria.");
     await carregar();
     if (original) {
       const i = lista.findIndex(x => JSON.stringify(x) === original);
