@@ -55,5 +55,5 @@
     anterior(cat);
     enfeitar(cat);
   };
-  mostrar("Todos");
+  enfeitar("Todos");
 })();
