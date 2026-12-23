@@ -19,7 +19,7 @@ aside{width:270px;flex:none;background:var(--verde);color:var(--papel);padding:2
 .marca div{font:400 42px 'Great Vibes',cursive;white-space:nowrap}
 .marca span{font-size:13px;color:var(--ouro-claro)}
 nav{display:flex;flex-direction:column;gap:8px}
-nav button,nav a{font:600 15px Inter,sans-serif;color:var(--papel);background:none;border:0;border-radius:14px;padding:14px 16px;text-align:left;text-decoration:none;cursor:pointer}
+nav button,nav a{font:600 15px Inter,sans-serif;color:var(--papel);background:none;border:0;border-radius:14px;padding:14px 16px;text-align:left;text-decoration:none;cursor:pointer;display:flex;align-items:center;gap:14px}
 nav [aria-current]{background:var(--papel);color:var(--verde);box-shadow:inset 4px 0 #c99a48}
 main{flex:1;min-width:0;padding:36px;max-width:1100px}
 .sub{color:var(--suave);margin:8px 0 26px}
@@ -65,18 +65,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #c99a48;outline-offset:2p
 #aviso{position:fixed;right:20px;bottom:20px;z-index:3;margin:0;max-width:min(360px,90vw);background:var(--verde);color:var(--papel);border:1px solid var(--ouro);padding:14px 18px;border-radius:14px}
 #aviso:empty{display:none}
 @media(max-width:760px){
-body{display:block;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body{display:block;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 aside{width:auto;height:auto;position:static;padding:18px;border-radius:0 0 28px 28px}
 .marca{border:0;padding:0}
 .marca div{font-size:36px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:2;flex-direction:row;gap:6px;background:var(--verde);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
-nav button,nav a{flex:1;text-align:center;font-size:13px;padding:14px 4px}
+nav button,nav a{flex:1;flex-direction:column;justify-content:center;gap:4px;font-size:12px;padding:8px 4px}
 nav [aria-current]{box-shadow:none}
 main{padding:22px 14px}
 h1{font-size:26px}
 .painel{padding:18px}
 .vitrine{position:static}
-#aviso{left:14px;right:14px;bottom:90px;max-width:none}
+#aviso{left:14px;right:14px;bottom:102px;max-width:none}
 }
 </style>
 </head>
@@ -84,9 +84,9 @@ h1{font-size:26px}
 <aside>
   <div class="marca"><div>Mimo pro Lar</div><span>Painel da loja</span></div>
   <nav aria-label="Menu do painel">
-    <button type="button" id="navNovo" aria-current="page">Novo produto</button>
-    <button type="button" id="navMeus">Meus produtos</button>
-    <a href="index.html" target="_blank">Ver o site</a>
+    <button type="button" id="navNovo" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 5v14M5 12h14"/></svg><span>Novo produto</span></button>
+    <button type="button" id="navMeus"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Meus produtos</span></button>
+    <a href="index.html" target="_blank"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span>Ver o site</span></a>
   </nav>
 </aside>
 
