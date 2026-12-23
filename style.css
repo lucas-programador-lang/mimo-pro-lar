@@ -39,3 +39,11 @@ footer{font-size:13px;margin-top:32px}
  .flutuante button{font:600 13px Inter,sans-serif;background:none;border:0;color:#f6f1e3;border-radius:16px;padding:16px 2px}
  .flutuante button[aria-pressed=true]{background:var(--areia);color:var(--verde)}
 }
+aside button,.item{display:flex;align-items:center;gap:12px}
+.item{padding:13px 14px;border-radius:12px}
+.secao{font-size:11px;font-weight:700;letter-spacing:2px;color:#d9bd7e;padding:18px 14px 6px}
+.clube{margin-top:24px;background:#22503b;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5}
+.clube b{font-size:16px}
+.clube a{background:#d9bd7e;color:#10291e;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:15px}
+@media(max-width:760px){aside button,.item,.secao,.clube{display:none}}
+@media(min-width:761px){aside .fixo{position:static}}
