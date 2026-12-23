@@ -1,34 +1,50 @@
-/* Visual próprio da categoria Cozinha */
+/* Visual próprio da categoria Cozinha (computador e celular) */
 .cz{display:none}
 .cat-cozinha .cz{display:block}
 .cat-cozinha :is(#inicio>.destaque,#inicio>.titulo,#inicio>.filtros,#inicio>.passos){display:none}
-.cz-topo{position:relative;background:var(--verde);color:var(--card);border-radius:28px;border-bottom:5px solid var(--ouro-claro);padding:40px 36px}
-.cz-topo h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,4.5vw,54px);margin:0 0 12px;max-width:none}
-.cz-topo p{margin:0;line-height:1.5;max-width:48ch}
-.cz-topo svg{position:absolute;right:32px;top:36px;color:var(--ouro-claro)}
-.cat-cozinha #lista{grid-template-columns:1fr;margin:24px 0 0}
-.cat-cozinha #lista article{display:grid;grid-template-columns:1.1fr 1fr;border-radius:24px;box-shadow:0 22px 44px -22px #163b2b88}
-.cat-cozinha #lista :is(img,.cz-foto){width:100%;height:100%;min-height:340px;aspect-ratio:auto;object-fit:cover}
-.cz-foto{display:flex;align-items:center;justify-content:center;background:#e8dfc6;color:#4a5547}
-.cat-cozinha #lista .corpo{padding:40px;justify-content:center;gap:14px}
-.cat-cozinha #lista h2{font:700 30px/1.2 'Playfair Display',Georgia,serif}
-.cat-cozinha #lista .preco{font-size:40px;margin-top:8px}
+.cz h2{font-family:'Playfair Display',Georgia,serif}
+.cat-cozinha .cz-topo{display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:var(--verde);color:var(--card);padding:48px;border-radius:32px;border-bottom:6px solid var(--ouro-claro)}
+.cz-topo>div{flex:1 1 260px}
+.cz-topo h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,5vw,62px);line-height:1.08;margin:0 0 18px}
+.cz-topo p{margin:0 0 26px;font-size:18px;line-height:1.6;max-width:34ch}
+.cz-topo button{min-height:50px;padding:0 30px;border:0;border-radius:99px;background:var(--ouro-claro);color:var(--verde);font:700 15px Inter,sans-serif;cursor:pointer}
+.cz-cena{flex:1 1 260px;width:100%;max-width:380px;height:auto;margin:auto}
+.cat-cozinha #lista{grid-template-columns:1fr;margin-top:28px;scroll-margin-top:16px}
+.cat-cozinha #lista article{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:16px;border-radius:28px;box-shadow:0 28px 50px -30px #163b2b99}
+.cat-cozinha #lista :is(img,.cz-foto){width:100%;height:100%;min-height:440px;aspect-ratio:auto;object-fit:cover;border:2px solid var(--ouro);border-radius:24px}
+.cz-foto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 38%,#fdf1cf 0,#eadcb8 55%,#dccb9f 100%);color:var(--verde);font-weight:700}
+.cat-cozinha #lista .corpo{padding:28px;justify-content:center;gap:14px}
+.cat-cozinha #lista h2{font:700 32px/1.2 'Playfair Display',Georgia,serif}
+.cat-cozinha #lista .preco{font-size:40px;margin-top:4px}
 .cat-cozinha #lista .comprar{padding:18px;font-size:16px}
-.cz h2{font-family:'Playfair Display',Georgia,serif;margin:44px 0 18px}
-.cz-dicas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.cz-dicas li{background:var(--card);border:1px solid #c6a15b77;border-top:4px solid var(--ouro);border-radius:16px;padding:20px;font-size:14px;line-height:1.5}
-.cz-dicas b{display:block;font-size:17px;margin-bottom:6px}
-.cz-veja{margin-top:40px;background:var(--verde);color:var(--card);border-radius:24px;padding:26px 30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.cat-cozinha #lista .corpo::after{content:'Compra feita direto na loja parceira';font-size:13px;text-align:center}
+.cz-titulo{margin:48px 0 20px}
+.cz-dicas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cz-dicas li{background:var(--card);border-radius:20px;padding:22px;font-size:14px;line-height:1.5}
+.cz-dicas b{display:block;font-size:18px;margin:12px 0 6px}
+.cz-dica{margin:20px 0 0;padding:18px 24px;background:var(--ouro-claro);border-radius:16px;line-height:1.5}
+.cz-veja{margin-top:32px;background:var(--verde);color:var(--card);border-radius:24px;padding:26px 30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .cz .cz-veja h2{margin:0}
 .cz-veja div{display:flex;flex-wrap:wrap;gap:10px}
-.cz-veja button{min-height:48px;padding:0 26px;border:1px solid var(--ouro-claro);border-radius:99px;background:none;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
-.cz-veja button:hover{background:var(--card);color:var(--verde)}
-@media(max-width:900px){.cz-dicas{grid-template-columns:1fr 1fr}.cat-cozinha #lista article{grid-template-columns:1fr}.cat-cozinha #lista :is(img,.cz-foto){min-height:0;height:auto;aspect-ratio:4/3}}
+.cz-veja button{min-height:48px;padding:0 26px;border:0;border-radius:99px;background:var(--ouro-claro);color:var(--verde);font:700 15px Inter,sans-serif;cursor:pointer}
+.cz-veja button:hover{background:var(--card)}
+@media(max-width:900px){
+ .cz-dicas{grid-template-columns:1fr 1fr}
+ .cat-cozinha #lista article{grid-template-columns:1fr}
+ .cat-cozinha #lista :is(img,.cz-foto){min-height:0;height:auto;aspect-ratio:4/3}
+}
 @media(max-width:760px){
- .cz-topo{padding:26px 20px}.cz-topo svg{display:none}
- .cat-cozinha #lista{margin:16px 0 0}
- .cat-cozinha #lista .corpo{padding:22px 18px}
+ .cat-cozinha .cz-topo{padding:28px 20px 16px}
+ .cat-cozinha #lista{margin-top:16px}
+ .cat-cozinha #lista article{padding:10px;gap:4px}
+ .cat-cozinha #lista .corpo{padding:16px 10px 12px}
  .cat-cozinha #lista h2{font-size:24px}
- .cz-dicas{grid-template-columns:1fr}
+ .cat-cozinha #lista .preco{font-size:32px}
+ .cz-dicas{gap:10px}.cz-dicas li{padding:16px}.cz-dicas b{font-size:16px}
  .cz-veja{padding:22px 18px}.cz-veja div{flex-direction:column;width:100%}
+}
+/* na Cozinha a foto fica à direita no computador */
+@media(min-width:901px){
+ .cat-cozinha #lista article{grid-template-columns:1fr 1.1fr}
+ .cat-cozinha #lista :is(img,.cz-foto){order:2}
 }
