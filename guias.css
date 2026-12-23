@@ -1,0 +1,55 @@
+/* Página "Guias de compra" */
+[hidden]{display:none!important}
+.guias header{background:var(--verde);color:var(--card);border-radius:24px;border-bottom:5px solid var(--ouro-claro);padding:28px 24px;margin-bottom:20px}
+.guias h1,.guias h2{font-family:'Playfair Display',Georgia,serif}
+.guias h1{margin:0 0 8px;font-size:clamp(30px,4vw,40px);outline:0}
+.guias header p{margin:0;max-width:52ch;line-height:1.6}
+.colunas{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.lista-guias{flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.guias details{background:var(--card);border:2px solid transparent;border-radius:18px;font-size:15px;box-shadow:0 6px 18px #163b2b1a}
+.guias details[open],.guias details:hover{border-color:var(--ouro-claro)}
+.guias summary{display:flex;align-items:center;gap:14px;padding:14px 16px;text-align:left;list-style:none}
+.guias summary::-webkit-details-marker{display:none}
+.guias summary i{width:46px;height:46px;flex:none;border-radius:14px;background:#f3e6c8;display:flex;align-items:center;justify-content:center}
+.guias details[open] summary i{background:var(--verde);color:var(--ouro-claro)}
+.guias summary span{flex:1;display:flex;flex-direction:column;gap:2px}
+.guias summary span strong{font-size:17px}
+.guias summary small{font-weight:400;font-size:13px;color:#5b6359}
+.guias .seta{flex:none}
+.guias details[open] .seta{transform:rotate(180deg)}
+.dentro{padding:0 16px 16px 76px;line-height:1.6}
+.dentro>p{margin:0}
+.dentro h3{font-size:13px;margin:14px 0 8px;color:#76551b}
+.dentro ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.dentro li{background:#fff;border:1px solid #eadfc6;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;line-height:1.4}
+.dentro li strong{font-size:14px}
+.dentro li small{font-size:12px}
+.dentro .dica{margin:14px 0;padding-top:12px;border-top:1px dashed var(--ouro);font-size:14px}
+.ver{width:100%;min-height:46px;background:none;border:1.5px solid var(--verde);border-radius:12px;color:var(--verde);font:600 14px Inter,sans-serif;cursor:pointer}
+.ver:hover{background:var(--verde);color:var(--card)}
+.fim{flex:1 1 260px;background:var(--card);border:1px solid #c6a15b88;border-radius:18px;padding:20px}
+.fim h2{margin:0;font-size:22px}
+.fim>p{font-size:14px;line-height:1.5}
+.fim label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #eadfc6;cursor:pointer}
+.fim label span{display:flex;flex-direction:column;gap:2px;line-height:1.4}
+.fim label strong{font-size:15px}
+.fim label small{font-size:13px}
+.fim input{appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid var(--verde);border-radius:50%;display:grid;place-content:center;cursor:pointer}
+.fim input:checked{background:var(--verde)}
+.fim input:checked::after{content:'✓';color:#fff;font-size:14px}
+.fim input:checked+span strong{text-decoration:line-through;color:#6b716a}
+.barra{height:6px;background:#eadfc6;border-radius:9px;overflow:hidden;margin-top:8px}
+.barra span{display:block;height:100%;width:0;background:var(--verde);transition:width .25s}
+.fim .conta{margin:10px 0 0;text-align:center;font-weight:600;background:#f3e6c8;border-radius:10px;padding:10px}
+.fim .conta.pronto{background:var(--verde);color:var(--card)}
+.ajuda{text-align:center;font-size:14px}
+.ajuda a{font-weight:600;text-decoration:underline}
+a.item[aria-current=page]{background:var(--ouro-claro);color:var(--verde);font-weight:700}
+@media(prefers-reduced-motion:reduce){.barra span{transition:none}}
+@media(max-width:760px){
+ .flutuante{grid-template-columns:repeat(5,1fr)}
+ .flutuante button,.flutuante a{display:flex;align-items:center;justify-content:center;white-space:nowrap;font:600 12px Inter,sans-serif;color:#f6f1e3;text-align:center;border-radius:16px;padding:16px 2px}
+ .flutuante button[aria-pressed=true]{color:var(--verde)}
+ .flutuante a[aria-current=page]{background:var(--areia);color:var(--verde)}
+ .dentro{padding-left:16px}
+}
