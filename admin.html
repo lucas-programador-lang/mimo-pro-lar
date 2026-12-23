@@ -57,11 +57,32 @@ button:focus-visible,a:focus-visible{outline:3px solid #c99a48;outline-offset:2p
 .preco{font-size:30px;font-weight:700}
 .falso{width:100%;padding:14px;border-radius:30px;background:var(--verde);color:var(--papel);font-weight:700;font-size:15px}
 .prateleira{height:8px;margin:14px -4px 0;border-radius:4px;background:var(--ouro)}
-#atuais{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:720px}
-#atuais li{display:flex;align-items:center;gap:14px;background:var(--papel);border-radius:16px;padding:12px}
-#atuais img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--areia)}
-#atuais div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
-#atuais button{min-height:44px;padding:0 16px;border:1.5px solid #9b2f22;border-radius:22px;background:none;color:#9b2f22;font:600 14px Inter,sans-serif;cursor:pointer}
+.faixa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:var(--verde);color:var(--papel);border-radius:24px;padding:26px 28px}
+.faixa p{margin:6px 0 0;color:var(--ouro-claro)}
+.faixa button{min-height:52px;padding:0 24px;border:0;border-radius:28px;background:var(--ouro-claro);color:var(--verde);font:600 15px Inter,sans-serif;cursor:pointer}
+.barra{display:flex;flex-wrap:wrap;gap:12px;background:var(--papel);border-radius:30px;padding:12px;margin:18px 0}
+.barra input{flex:1 1 220px;width:auto;min-height:48px;border-radius:26px}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filtros button{min-height:44px;padding:0 16px;border:0;border-radius:24px;background:var(--creme);color:var(--verde);font:600 14px Inter,sans-serif;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--verde);color:var(--papel)}
+#atuais{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+#atuais li{display:flex;flex-direction:column;background:var(--papel);border-radius:22px;padding:10px 10px 16px;box-shadow:0 12px 28px #173a2a1a;transition:transform .2s;overflow-wrap:anywhere}
+#atuais li:hover{transform:translateY(-4px)}
+.foto{position:relative;height:230px;border-radius:14px;background:#efe7d0;border:1px solid var(--ouro);padding:8px}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.foto>span{position:absolute;inset:0;display:grid;place-items:center;font-size:14px}
+.foto .etiqueta{position:absolute;inset:16px auto auto 16px;margin:0}
+.dados{flex:1;display:flex;flex-direction:column;gap:10px;padding:14px 6px 0}
+.dados h3{flex:1;font-size:19px}
+.dados .preco{align-self:flex-start;font-size:22px;background:var(--creme);border-radius:10px;padding:4px 12px}
+.acoes{display:flex;gap:8px;border-top:1px solid var(--areia);padding-top:12px}
+.acoes button{min-height:44px;padding:0 14px;border-radius:24px;font:600 14px Inter,sans-serif;cursor:pointer}
+.editar{flex:1;border:0;background:var(--verde);color:var(--papel)}
+.excluir{border:1.5px solid #9b2f22;background:none;color:#9b2f22}
+#atuais li.mais{background:none;box-shadow:none;padding:0;min-height:260px}
+.mais button{flex:1;border:2px dashed #5d6b52;border-radius:22px;background:none;color:var(--verde);font:600 16px Inter,sans-serif;cursor:pointer}
+.mais b{display:block;font-size:40px}
+@media (prefers-reduced-motion:reduce){#atuais li{transition:none}}
 #aviso{position:fixed;right:20px;bottom:20px;z-index:3;margin:0;max-width:min(360px,90vw);background:var(--verde);color:var(--papel);border:1px solid var(--ouro);padding:14px 18px;border-radius:14px}
 #aviso:empty{display:none}
 @media(max-width:760px){
@@ -75,6 +96,8 @@ nav [aria-current]{box-shadow:none}
 main{padding:22px 14px}
 h1{font-size:26px}
 .painel{padding:18px}
+.faixa{padding:20px}
+.barra{border-radius:22px}
 .vitrine{position:static}
 #aviso{left:14px;right:14px;bottom:102px;max-width:none}
 }
@@ -103,7 +126,7 @@ h1{font-size:26px}
   </section>
 
   <section id="telaNovo" hidden>
-    <h1>Cadastre um novo mimo</h1>
+    <h1 id="titulo">Cadastre um novo mimo</h1>
     <p class="sub">São três passos rápidos. A vitrine mostra como vai ficar.</p>
     <div class="area">
       <form id="novo" class="painel">
@@ -116,8 +139,8 @@ h1{font-size:26px}
         <h2 class="passo"><b>3</b>Leve até a loja</h2>
         <label>Link de afiliado<input id="link" type="url" pattern="https://.*" placeholder="https://" required><small>É para onde o cliente vai ao tocar em "Ver na loja".</small></label>
         <label>Descrição curta<textarea id="texto" maxlength="120" placeholder="Ex.: Luz suave para ler à noite" required></textarea></label>
-        <button class="botao">Publicar produto</button>
-        <button type="reset" class="limpar">Limpar campos</button>
+        <button class="botao" id="publicar">Publicar produto</button>
+        <button type="reset" class="limpar" id="limpar">Limpar campos</button>
       </form>
 
       <section class="vitrine">
@@ -137,8 +160,13 @@ h1{font-size:26px}
   </section>
 
   <section id="telaMeus" hidden>
-    <h1>Meus produtos</h1>
-    <p class="sub" id="resumo"></p>
+    <header class="faixa"><div><h1>Meus produtos</h1><p id="resumo"></p></div><button type="button" id="irNovo">+ Novo produto</button></header>
+    <div class="barra">
+      <input id="busca" type="search" aria-label="Buscar produto" placeholder="Buscar pelo nome">
+      <div class="filtros" id="filtros">
+        <button type="button" aria-pressed="true">Todos</button><button type="button" aria-pressed="false">Casa</button><button type="button" aria-pressed="false">Cozinha</button><button type="button" aria-pressed="false">Bem-estar</button><button type="button" aria-pressed="false">Organização</button>
+      </div>
+    </div>
     <ul id="atuais"></ul>
   </section>
 </main>
@@ -146,7 +174,7 @@ h1{font-size:26px}
 
 <script>
 const $ = id => document.getElementById(id);
-let lista = [], sha, logado = false, aba = "Novo", urlFoto = "";
+let lista = [], sha, logado = false, aba = "Novo", urlFoto = "", editando = null, filtro = "Todos";
 for (const k of ["dono", "repo"]) $(k).value = localStorage.getItem(k) || "";
 
 async function api(caminho, opcoes = {}) {
@@ -166,28 +194,80 @@ async function carregar() {
   desenhar();
 }
 
+function criar(tag, classe, texto) {
+  const el = document.createElement(tag);
+  if (classe) el.className = classe;
+  if (texto) el.textContent = texto;
+  return el;
+}
+
 function desenhar() {
-  $("resumo").textContent = lista.length ? "Produtos no site: " + lista.length : "Nenhum produto ainda.";
-  $("atuais").replaceChildren(...lista.map((p, i) => {
-    const li = document.createElement("li"), img = document.createElement("img"),
-      info = document.createElement("div"), nome = document.createElement("strong"),
-      dados = document.createElement("small"), b = document.createElement("button");
-    img.src = p.foto; img.alt = "";
-    nome.textContent = p.nome;
-    dados.textContent = p.cat + ", " + p.preco;
-    b.textContent = "Excluir";
-    b.onclick = () => {
+  $("resumo").textContent = lista.length === 1 ? "1 produto na sua vitrine" : lista.length + " produtos na sua vitrine";
+  const termo = $("busca").value.trim().toLowerCase();
+  const visiveis = lista.filter(p => (filtro === "Todos" || p.cat === filtro) && p.nome.toLowerCase().includes(termo));
+  const cartoes = visiveis.map(p => {
+    const li = criar("li"), foto = criar("div", "foto"), img = criar("img"),
+      dados = criar("div", "dados"), acoes = criar("div", "acoes"),
+      editar = criar("button", "editar", "Editar"), excluir = criar("button", "excluir", "Excluir");
+    img.alt = "";
+    img.onerror = () => img.replaceWith(criar("span", "", "Sem foto"));
+    img.src = p.foto;
+    foto.append(img, criar("span", "etiqueta", p.cat));
+    editar.onclick = () => abrirEdicao(p);
+    excluir.onclick = () => {
       // o primeiro toque pede confirmação
-      if (b.textContent === "Excluir") { b.textContent = "Confirmar"; return; }
-      executar(b, async () => {
-        lista.splice(i, 1);
+      if (excluir.textContent === "Excluir") { excluir.textContent = "Confirmar"; return; }
+      executar(excluir, async () => {
+        lista.splice(lista.indexOf(p), 1);
         await salvar("Remove produto");
       }, "Produto excluído.");
     };
-    info.append(nome, dados);
-    li.append(img, info, b);
+    acoes.append(editar, excluir);
+    dados.append(criar("h3", "", p.nome), criar("div", "preco", p.preco), acoes);
+    li.append(foto, dados);
     return li;
-  }));
+  });
+  const mais = criar("li", "mais"), botao = criar("button");
+  botao.type = "button";
+  botao.append(criar("b", "", "+"), "Cadastrar novo mimo");
+  botao.onclick = () => $("navNovo").click();
+  mais.append(botao);
+  $("atuais").replaceChildren(...cartoes, mais);
+}
+
+function modoFormulario() {
+  $("titulo").textContent = editando ? "Editar produto" : "Cadastre um novo mimo";
+  $("publicar").textContent = editando ? "Salvar alterações" : "Publicar produto";
+  $("limpar").textContent = editando ? "Cancelar edição" : "Limpar campos";
+  $("foto").required = !editando;
+}
+
+function mostrarFoto(endereco) {
+  $("pFoto").style.backgroundImage = endereco ? `url("${endereco}")` : "";
+  $("pFoto").textContent = endereco ? "" : "Sua foto aparece aqui";
+  $("pFoto").classList.toggle("cheia", !!endereco);
+}
+
+function irPara(nome) {
+  aba = nome;
+  $("navNovo").toggleAttribute("aria-current", nome === "Novo");
+  $("navMeus").toggleAttribute("aria-current", nome === "Meus");
+  mostrarTela();
+}
+
+function abrirEdicao(p) {
+  $("novo").reset();
+  // espera o reset terminar antes de preencher
+  setTimeout(() => {
+    editando = JSON.stringify(p);
+    for (const k of ["nome", "cat", "preco", "link", "texto"]) $(k).value = p[k] || "";
+    modoFormulario();
+    previa();
+    mostrarFoto(p.foto);
+    $("nomeFoto").textContent = "Toque para trocar a foto (opcional)";
+    irPara("Novo");
+    scrollTo(0, 0);
+  });
 }
 
 async function salvar(mensagem) {
@@ -218,11 +298,14 @@ function mostrarTela() {
   $("telaNovo").hidden = !logado || aba !== "Novo";
   $("telaMeus").hidden = !logado || aba !== "Meus";
 }
-for (const nome of ["Novo", "Meus"]) $("nav" + nome).onclick = () => {
-  aba = nome;
-  $("navNovo").toggleAttribute("aria-current", nome === "Novo");
-  $("navMeus").toggleAttribute("aria-current", nome === "Meus");
-  mostrarTela();
+$("navNovo").onclick = () => { if (editando) $("novo").reset(); irPara("Novo"); };
+$("navMeus").onclick = () => irPara("Meus");
+$("irNovo").onclick = () => $("navNovo").click();
+$("busca").addEventListener("input", desenhar);
+for (const b of $("filtros").children) b.onclick = () => {
+  filtro = b.textContent;
+  for (const outro of $("filtros").children) outro.setAttribute("aria-pressed", outro === b);
+  desenhar();
 };
 
 function previa() {
@@ -240,12 +323,12 @@ $("foto").addEventListener("change", () => {
   const arquivo = $("foto").files[0];
   URL.revokeObjectURL(urlFoto);
   urlFoto = arquivo ? URL.createObjectURL(arquivo) : "";
-  $("pFoto").style.backgroundImage = urlFoto ? `url("${urlFoto}")` : "";
-  $("pFoto").textContent = urlFoto ? "" : "Sua foto aparece aqui";
-  $("pFoto").classList.toggle("cheia", !!urlFoto);
+  mostrarFoto(urlFoto);
   $("nomeFoto").textContent = arquivo ? "Foto escolhida. Toque para trocar" : "Toque para adicionar a foto";
 });
 $("novo").addEventListener("reset", () => setTimeout(() => {
+  editando = null;
+  modoFormulario();
   $("foto").dispatchEvent(new Event("change"));
   previa();
 }));
@@ -262,16 +345,26 @@ $("acesso").onsubmit = e => {
 
 $("novo").onsubmit = e => {
   e.preventDefault();
+  const original = editando;
   executar(e.submitter, async () => {
-    const caminho = `fotos/${Date.now()}.jpg`;
-    await api(caminho, { method: "PUT", body: JSON.stringify({ message: "Nova foto", content: await reduzir($("foto").files[0]) }) });
-    await carregar();
+    const arquivo = $("foto").files[0];
+    let caminho = original ? JSON.parse(original).foto : "";
+    if (arquivo) {
+      caminho = `fotos/${Date.now()}.jpg`;
+      await api(caminho, { method: "PUT", body: JSON.stringify({ message: "Nova foto", content: await reduzir(arquivo) }) });
+    }
     const p = { foto: caminho };
     for (const k of ["nome", "cat", "preco", "link", "texto"]) p[k] = $(k).value.trim();
-    lista.unshift(p);
-    await salvar("Novo produto");
+    await carregar();
+    if (original) {
+      const i = lista.findIndex(x => JSON.stringify(x) === original);
+      if (i < 0) throw new Error("Esse produto mudou ou foi excluído. Abra a edição de novo.");
+      lista[i] = p;
+    } else lista.unshift(p);
+    await salvar(original ? "Edita produto" : "Novo produto");
     $("novo").reset();
-  }, "Produto publicado! Ele aparece no site em alguns minutos.");
+    if (original) irPara("Meus");
+  }, original ? "Alterações salvas. O site atualiza em alguns minutos." : "Produto publicado! Ele aparece no site em alguns minutos.");
 };
 </script>
 </body>
