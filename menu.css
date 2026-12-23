@@ -47,3 +47,27 @@ main{padding-bottom:calc(130px + env(safe-area-inset-bottom))!important}
 .menu-mimo .mm-grade button{border-color:#e0bd6a;box-shadow:0 0 0 1px #fff6d6 inset,0 0 9px #e6c06a77}
 .menu-mimo .mm-grade button[aria-pressed=true]{border-color:#173a2a}
 }
+
+/* cartões de categoria */
+@media (max-width:760px){
+.mm-painel h2{text-align:center;margin:0 0 14px}
+.mm-painel h2::after{content:"";display:block;width:36px;height:3px;margin:8px auto 0;border-radius:3px;background:#c4a15d}
+.mm-grade{gap:10px}
+.menu-mimo .mm-grade button{flex-direction:column;justify-content:center;gap:5px;min-height:118px;padding:12px 6px 10px;text-align:center;font:600 16px/1.2 'Playfair Display',serif;border-radius:18px;background:linear-gradient(#fffaf0,#f1e4c6)}
+.mm-grade i{width:52px;height:52px;border:2px solid #e6cc8f;box-shadow:0 0 0 3px #fff,0 4px 10px #173a2a44}
+.mm-grade small{font:400 12px Inter,sans-serif;color:#5d6b60}
+.menu-mimo .mm-grade button[aria-pressed=true]{background:#173a2a;color:#fcf8ee;border-color:#e6cc8f}
+.menu-mimo .mm-grade button[aria-pressed=true] small{color:#e6cc8f}
+.menu-mimo .mm-grade button[aria-pressed=true] i{background:#e6cc8f;color:#173a2a}
+.menu-mimo .mm-grade button:active{transform:scale(.97)}
+}
+
+/* brilho dos cartões */
+@media (max-width:760px){
+.menu-mimo .mm-grade button{position:relative;overflow:hidden;border:1.5px solid #e8c36c;box-shadow:0 0 0 1px #fff8dc inset,0 0 14px 2px #f0c65ecc}
+.mm-grade button::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#ffffffcc 50%,transparent 62%) 150% 0/260% 100% no-repeat}
+.aberto .mm-grade button::after{animation:mm-reflexo-card 1.1s ease-out .35s}
+.mm-grade i{box-shadow:0 0 0 3px #fff,0 0 14px 4px #e6c06aaa}
+}
+@keyframes mm-reflexo-card{to{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.mm-grade button::after{animation:none!important}}
