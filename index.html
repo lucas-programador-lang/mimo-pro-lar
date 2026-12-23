@@ -7,6 +7,15 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css?v=4">
+<style>
+dialog{width:min(520px,92vw);max-height:85vh;border:1px solid #c6a15b;border-radius:20px;padding:26px;background:#fdf9ef;color:#263320;font-family:Inter,sans-serif;line-height:1.6}
+dialog::backdrop{background:rgba(16,41,30,.7)}
+dialog h2{margin:0 0 12px;font-family:'Playfair Display',Georgia,serif}
+dialog h3{margin:16px 0 4px;font-size:16px}
+dialog p{margin:0 0 10px}
+dialog .acao{display:block;margin-top:10px;padding:14px;border-radius:12px;background:#163b2b;color:#fff;text-align:center;font-weight:700}
+dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;border-radius:12px;background:none;color:#163b2b;font:600 15px Inter,sans-serif;cursor:pointer}
+</style>
 </head>
 <body>
 <aside><div class="fixo">
@@ -21,10 +30,9 @@
 <button data-cat="Bem-estar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S3 15 3 9a4.5 4.5 0 019-2 4.5 4.5 0 019 2c0 6-9 11-9 11z"/></svg>Bem-estar</button>
 <button data-cat="Organização"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg>Organização</button>
 <span class="secao">MAIS</span>
-<!-- EDITE: troque os # pelos seus links -->
-<a class="item" href="#"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Guias de compra</a>
-<a class="item" href="#"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contato</a>
-<div class="clube"><b>Clube Mimo pro Lar</b><span>Novidades e ofertas direto no seu celular.</span><a href="#">Quero participar</a></div>
+<a class="item" href="#" data-abrir="guias"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Guias de compra</a>
+<a class="item" href="#" data-abrir="contato"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contato</a>
+<div class="clube"><b>Clube Mimo pro Lar</b><span>Novidades e ofertas direto no seu celular.</span><a href="#" data-abrir="clube">Quero participar</a></div>
 </div></aside>
 
 <main>
@@ -40,6 +48,55 @@
 <button data-cat="Cozinha">Cozinha</button>
 <button data-cat="Bem-estar">Bem-estar</button>
 </nav>
+
+<dialog id="guias" aria-labelledby="tGuias">
+<h2 id="tGuias">Guias de compra</h2>
+<h3>Casa</h3><p>Meça o espaço antes de comprar e confira as medidas na página da loja.</p>
+<h3>Cozinha</h3><p>Veja o material, o tamanho e se pode ir à lava-louças ou ao micro-ondas.</p>
+<h3>Bem-estar</h3><p>Leia o modo de uso e, se for elétrico, confira a voltagem.</p>
+<h3>Organização</h3><p>Meça a gaveta ou prateleira e conte o que precisa guardar.</p>
+<h3>Antes de fechar a compra</h3><p>Confira o preço final com frete, o prazo de entrega e as regras de troca.</p>
+<form method="dialog"><button class="fechar">Fechar</button></form>
+</dialog>
+<dialog id="contato" aria-labelledby="tContato">
+<h2 id="tContato">Contato</h2>
+<p>Dúvidas ou sugestões? Fale com a gente.</p>
+<div id="canais"></div>
+<form method="dialog"><button class="fechar">Fechar</button></form>
+</dialog>
+<dialog id="clube" aria-labelledby="tClube">
+<h2 id="tClube">Clube Mimo pro Lar</h2>
+<p>Novidades e ofertas direto no seu celular.</p>
+<div id="entrada"></div>
+<form method="dialog"><button class="fechar">Fechar</button></form>
+</dialog>
+
+<script>
+// PREENCHA AQUI
+const WHATSAPP = ""; // só números, com 55 e DDD. Ex.: "55DDNUMERO"
+const EMAIL = "";    // seu e-mail de contato
+const CLUBE = "";    // link do grupo ou canal (WhatsApp ou Telegram)
+
+function botao(id, texto, endereco) {
+  const a = document.createElement("a");
+  a.className = "acao";
+  a.textContent = texto;
+  a.href = endereco;
+  a.target = "_blank";
+  a.rel = "noopener";
+  document.getElementById(id).append(a);
+}
+if (WHATSAPP) botao("canais", "Chamar no WhatsApp", "https://wa.me/" + WHATSAPP);
+if (EMAIL) botao("canais", "Enviar e-mail", "mailto:" + EMAIL);
+if (CLUBE) botao("entrada", "Entrar no grupo", CLUBE);
+if (!WHATSAPP && !EMAIL) document.getElementById("canais").textContent = "Nossos canais de atendimento chegam em breve.";
+if (!CLUBE) document.getElementById("entrada").textContent = "O grupo abre em breve.";
+
+document.querySelectorAll("[data-abrir]").forEach(link => link.onclick = e => {
+  e.preventDefault();
+  document.getElementById(link.dataset.abrir).showModal();
+});
+</script>
 
 <script src="produtos.js"></script>
 <script src="script.js"></script>
