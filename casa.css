@@ -1,0 +1,45 @@
+/* Visual próprio da categoria Casa (computador e celular) */
+.ca{display:none}
+.cat-casa .ca{display:block}
+.cat-casa :is(#inicio>.destaque,#inicio>.titulo,#inicio>.filtros,#inicio>.passos){display:none}
+.ca h2{font-family:'Playfair Display',Georgia,serif}
+.cat-casa .ca-topo{display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:var(--verde);color:var(--card);padding:48px;border-radius:32px;border-bottom:6px solid var(--ouro-claro)}
+.ca-topo>div{flex:1 1 260px}
+.ca-topo h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,5vw,62px);line-height:1.08;margin:0 0 18px}
+.ca-topo p{margin:0 0 26px;font-size:18px;line-height:1.6;max-width:34ch}
+.ca-topo button{min-height:50px;padding:0 30px;border:0;border-radius:99px;background:var(--ouro-claro);color:var(--verde);font:700 15px Inter,sans-serif;cursor:pointer}
+.ca-cena{flex:1 1 260px;width:100%;max-width:380px;height:auto;margin:auto}
+.cat-casa #lista{grid-template-columns:1fr;margin-top:28px;scroll-margin-top:16px}
+.cat-casa #lista article{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:16px;border-radius:28px;box-shadow:0 28px 50px -30px #163b2b99}
+.cat-casa #lista :is(img,.ca-foto){width:100%;height:100%;min-height:440px;aspect-ratio:auto;object-fit:cover;border:2px solid var(--ouro);border-radius:24px}
+.ca-foto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 38%,#fdf1cf 0,#eadcb8 55%,#dccb9f 100%);color:var(--verde);font-weight:700}
+.cat-casa #lista .corpo{padding:28px;justify-content:center;gap:14px}
+.cat-casa #lista h2{font:700 32px/1.2 'Playfair Display',Georgia,serif}
+.cat-casa #lista .preco{font-size:40px;margin-top:4px}
+.cat-casa #lista .comprar{padding:18px;font-size:16px}
+.cat-casa #lista .corpo::after{content:'Compra feita direto na loja parceira';font-size:13px;text-align:center}
+.ca-titulo{margin:48px 0 20px}
+.ca-dicas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ca-dicas li{background:var(--card);border-radius:20px;padding:22px;font-size:14px;line-height:1.5}
+.ca-dicas b{display:block;font-size:18px;margin:12px 0 6px}
+.ca-dica{margin:20px 0 0;padding:18px 24px;background:var(--ouro-claro);border-radius:16px;line-height:1.5}
+.ca-veja{margin-top:32px;background:var(--verde);color:var(--card);border-radius:24px;padding:26px 30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.ca .ca-veja h2{margin:0}
+.ca-veja div{display:flex;flex-wrap:wrap;gap:10px}
+.ca-veja button{min-height:48px;padding:0 26px;border:0;border-radius:99px;background:var(--ouro-claro);color:var(--verde);font:700 15px Inter,sans-serif;cursor:pointer}
+.ca-veja button:hover{background:var(--card)}
+@media(max-width:900px){
+ .ca-dicas{grid-template-columns:1fr 1fr}
+ .cat-casa #lista article{grid-template-columns:1fr}
+ .cat-casa #lista :is(img,.ca-foto){min-height:0;height:auto;aspect-ratio:4/3}
+}
+@media(max-width:760px){
+ .cat-casa .ca-topo{padding:28px 20px 16px}
+ .cat-casa #lista{margin-top:16px}
+ .cat-casa #lista article{padding:10px;gap:4px}
+ .cat-casa #lista .corpo{padding:16px 10px 12px}
+ .cat-casa #lista h2{font-size:24px}
+ .cat-casa #lista .preco{font-size:32px}
+ .ca-dicas{gap:10px}.ca-dicas li{padding:16px}.ca-dicas b{font-size:16px}
+ .ca-veja{padding:22px 18px}.ca-veja div{flex-direction:column;width:100%}
+}
