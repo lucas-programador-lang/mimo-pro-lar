@@ -69,3 +69,38 @@ aside button[aria-pressed=true],a.item[aria-current=page]{background:var(--card)
  .flutuante{background:linear-gradient(180deg,#1f4a36,#10291e);box-shadow:0 12px 30px #0006}
  .flutuante button[aria-pressed=true],.flutuante a[aria-current=page]{background:var(--card);color:var(--verde);box-shadow:inset 0 -3px 0 var(--ouro)}
 }
+
+/* Página inicial: destaque, filtros, produtos e "Como funciona" */
+.destaque{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:var(--verde);color:var(--card);border-radius:28px;border-bottom:5px solid var(--ouro-claro);padding:36px 28px}
+.destaque>div{flex:999 1 280px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.destaque>svg{flex:1 1 170px;color:var(--ouro-claro)}
+.destaque h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,3.6vw,42px)}
+.destaque p{margin:0;max-width:52ch;line-height:1.6}
+.destaque button{min-height:48px;padding:0 30px;border:0;border-radius:99px;background:var(--ouro-claro);color:var(--verde);font:700 15px Inter,sans-serif;cursor:pointer}
+.destaque button:hover{background:var(--card)}
+.titulo{font-family:'Playfair Display',Georgia,serif;margin:28px 0 14px;scroll-margin-top:16px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.filtros button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--ouro);border-radius:99px;background:var(--card);color:var(--verde);font:600 14px Inter,sans-serif;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--verde);color:var(--card)}
+#lista{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tag{align-self:flex-start;background:#f3e6c8;border-radius:99px;padding:4px 10px}
+.desc{margin:0;font-size:14px;line-height:1.5}
+.comprar{border-radius:99px;transition:background .2s}
+.comprar:hover{background:#24533e}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.passos li{display:flex;gap:14px;background:var(--card);border:1px solid #c6a15b88;border-radius:20px;padding:20px}
+.passos b{width:38px;height:38px;flex:none;border-radius:50%;background:var(--verde);color:var(--ouro-claro);display:flex;align-items:center;justify-content:center}
+.passos p{margin:4px 0 0;font-size:14px;line-height:1.5}
+@media(max-width:760px){
+ .destaque{padding:24px 20px}
+ .destaque>svg{display:none}
+ .filtros{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 6px}
+ .filtros button{flex:none}
+ #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .corpo{padding:12px;overflow-wrap:anywhere}
+ .corpo h2{font-size:16px}
+ .preco{font-size:20px}
+ .desc{font-size:13px}
+ .comprar{padding:13px 6px;font-size:12px}
+}
+html{background:var(--areia)}
