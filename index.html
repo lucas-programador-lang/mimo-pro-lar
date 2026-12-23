@@ -99,6 +99,23 @@ document.querySelectorAll("[data-abrir]").forEach(link => link.onclick = e => {
 </script>
 
 <script src="produtos.js"></script>
+<script>
+// categorias novas criadas no painel entram nos menus automaticamente
+const fixas = ["Casa", "Cozinha", "Bem-estar", "Organização"];
+const extras = [...new Set(produtos.map(p => p.cat))].filter(c => !fixas.includes(c));
+const menuLateral = document.querySelector("aside .fixo");
+const marcoMais = [...menuLateral.querySelectorAll(".secao")].pop();
+const menuCelular = document.querySelector(".flutuante");
+extras.forEach(cat => {
+  const b = document.createElement("button");
+  b.dataset.cat = cat;
+  b.textContent = cat;
+  b.setAttribute("aria-pressed", "false");
+  menuLateral.insertBefore(b, marcoMais);
+  menuCelular.append(b.cloneNode(true));
+});
+if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none", gridAutoFlow: "column", gridAutoColumns: "minmax(25%, 1fr)", overflowX: "auto" });
+</script>
 <script src="script.js"></script>
 </body>
 </html>
