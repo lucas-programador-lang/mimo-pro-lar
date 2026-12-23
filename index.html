@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="guias.css?v=1">
-<link rel="stylesheet" href="cozinha.css?v=2">
+<link rel="stylesheet" href="cozinha.css?v=3">
 <link rel="stylesheet" href="bemestar.css?v=1">
 <link rel="stylesheet" href="organizacao.css?v=1">
 <link rel="stylesheet" href="casa.css?v=1">
@@ -43,9 +43,19 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <main>
 <div id="inicio">
 <header class="cz cz-topo">
-<h1>Achados para a cozinha</h1>
-<p>Itens para deixar o preparo mais prático e a mesa mais bonita.</p>
-<svg width="200" height="100" viewBox="0 0 260 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 62h100v42a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14zM8 72h12M120 72h12M16 52h108M60 52V42h20v10M55 28c-6-8 6-12 0-20M85 28c-6-8 6-12 0-20M175 118V62M160 16v30c0 22 30 22 30 0V16M175 16v34M225 118V68M225 68c-20 0-20-56 0-56s20 56 0 56z"/></svg>
+<div>
+<h1>Tudo à mão na cozinha</h1>
+<p>Itens para um preparo mais prático e uma mesa mais bonita.</p>
+<button type="button" id="verCozinha">Ver o achado</button>
+</div>
+<svg viewBox="0 0 430 340" aria-hidden="true" class="cz-cena">
+<rect x="20" y="20" width="390" height="210" rx="18" fill="#fdf1cf"/><g stroke="#e6cc8f" stroke-width="2"><path d="M50 20v190" /><path d="M95 20v190" /><path d="M140 20v190" /><path d="M185 20v190" /><path d="M230 20v190" /><path d="M275 20v190" /><path d="M320 20v190" /><path d="M365 20v190" /><path d="M410 20v190" /><path d="M20 65h390"/><path d="M20 110h390"/><path d="M20 155h390"/></g>
+<path d="M305 0v32" stroke="#c6a15b" stroke-width="4"/><path d="M272 62a33 30 0 0 1 66 0z" fill="#d27a62"/><circle cx="305" cy="66" r="8" fill="#d9a441"/>
+<rect x="246" y="134" width="156" height="9" rx="4" fill="#c6a15b"/><rect x="258" y="94" width="30" height="40" rx="8" fill="#8fae7e"/><rect x="300" y="104" width="30" height="30" rx="8" fill="#d27a62"/><rect x="342" y="86" width="34" height="48" rx="8" fill="#163b2b"/><path d="M255 90h36M297 100h36M339 82h40" stroke="#8a6a2c" stroke-width="7" stroke-linecap="round"/>
+<path d="M44 52h150" stroke="#8a6a2c" stroke-width="6" stroke-linecap="round"/><g stroke="#163b2b" stroke-width="6" fill="none" stroke-linecap="round"><path d="M70 52v52M118 52v46M166 52v40"/></g><ellipse cx="70" cy="116" rx="13" ry="18" fill="#163b2b"/><path d="M104 96h28v24a14 14 0 0 1-28 0z" fill="#163b2b"/><circle cx="166" cy="112" r="24" fill="#c6a15b"/>
+<path d="M122 168c-10-12 10-18 0-32M146 166c-10-14 10-22 0-38M170 168c-10-12 10-18 0-32" stroke="#fdf9ef" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M96 186h102v36a14 14 0 0 1-14 14h-74a14 14 0 0 1-14-14z" fill="#d27a62"/><path d="M88 180h118v12H88zM132 168h30v12h-30z" fill="#b85f48"/>
+<rect x="8" y="236" width="414" height="18" rx="6" fill="#c6a15b"/><rect x="24" y="254" width="382" height="80" fill="#e6cc8f"/><path d="M151 254v80M279 254v80" stroke="#c6a15b" stroke-width="4"/><g stroke="#163b2b" stroke-width="6" stroke-linecap="round"><path d="M72 276h32M199 276h32M326 276h32"/></g>
+<path d="M322 236l-8-40h52l-8 40z" fill="#fdf9ef"/><path d="M340 196c-24-8-30-30-24-44 20 4 28 24 24 44zm0 0c20-6 32-28 28-44-20 4-32 22-28 44z" fill="#8fae7e"/></svg>
 </header>
 <header class="be be-caixa be-topo">
 <div><h1>Achados para o seu bem-estar</h1><p>Um momento só seu.</p></div>
@@ -140,13 +150,14 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 </div></div>
 </div>
 <div class="cz">
-<h2>Antes de escolher</h2>
+<h2 class="cz-titulo">Antes de escolher</h2>
 <ul class="cz-dicas">
-<li><b>Material</b>Vidro, inox ou plástico</li>
-<li><b>Tamanho</b>Cabe na pia e no armário</li>
-<li><b>Lava-louças</b>Veja se pode lavar nela</li>
-<li><b>Micro-ondas</b>Veja se pode aquecer</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h24l-3 30H15zM10 12h28M18 6h12"/></svg><b>Material</b>Vidro, inox ou plástico</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40L40 8M8 40V26M8 40h14M40 8H26M40 8v14"/></svg><b>Tamanho</b>Cabe na pia e no armário</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6s14 16 14 25a14 14 0 0 1-28 0C10 22 24 6 24 6z"/></svg><b>Lava-louças</b>Veja se pode lavar nela</li>
+<li><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8a6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h40v28H4zM10 16h20v16H10zM37 17v2M37 27v2"/></svg><b>Micro-ondas</b>Veja se pode aquecer</li>
 </ul>
+<p class="cz-dica"><strong>Dica:</strong> pense em quantas pessoas vão usar no dia a dia.</p>
 <div class="cz-veja"><h2>Veja também</h2><div>
 <button type="button" data-ver="Casa">Casa</button>
 <button type="button" data-ver="Bem-estar">Bem-estar</button>
@@ -267,7 +278,7 @@ if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none
 </script>
 <script src="script.js?v=2"></script>
 <script src="guias.js?v=1"></script>
-<script src="cozinha.js?v=1"></script>
+<script src="cozinha.js?v=2"></script>
 <script src="bemestar.js?v=1"></script>
 <script src="organizacao.js?v=1"></script>
 <script src="casa.js?v=1"></script>
