@@ -1,5 +1,13 @@
 const produtos = [
   {
+    "foto": "fotos/1797996388012.jpg",
+    "nome": "teste",
+    "cat": "Casa",
+    "preco": "R$ 90,00",
+    "link": "https://banca-compartilhada.pages.dev",
+    "texto": "cuzin no meu pau"
+  },
+  {
     "nome": "Produto para casa",
     "cat": "Casa",
     "preco": "R$ 00,00",
