@@ -1,0 +1,48 @@
+/* Visual próprio da categoria Organização (computador e celular) */
+.og{display:none}
+.cat-organizacao .og{display:block}
+.cat-organizacao :is(#inicio>.destaque,#inicio>.titulo,#inicio>.filtros,#inicio>.passos){display:none}
+.og h2{font-family:'Playfair Display',Georgia,serif}
+.cat-organizacao .og-topo{display:flex;flex-wrap:wrap;align-items:center;gap:28px;background:var(--verde);color:var(--card);padding:48px 44px;border-radius:200px 200px 28px 28px/64px 64px 28px 28px;border-bottom:5px solid var(--ouro-claro)}
+.og-topo>div{flex:1 1 260px}
+.og-topo h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,4.6vw,58px);margin:0 0 16px}
+.og-topo p{margin:0 0 24px;line-height:1.6;font-size:17px}
+.og-topo button{min-height:48px;padding:0 28px;border:0;border-radius:99px;background:var(--ouro-claro);color:var(--verde);font:700 15px Inter,sans-serif;cursor:pointer}
+.og-topo svg{flex:1 1 280px;width:100%;max-width:400px;height:auto;margin:auto}
+.cat-organizacao #lista{grid-template-columns:1fr;margin-top:28px}
+.cat-organizacao #lista article{display:grid;grid-template-columns:1.1fr 1fr;border-radius:24px;box-shadow:0 22px 44px -22px #163b2b88}
+.cat-organizacao #lista :is(img,.og-foto){width:100%;height:100%;min-height:360px;aspect-ratio:auto;object-fit:cover}
+.og-foto{display:flex;align-items:center;justify-content:center;background:#e6dcc3}
+.cat-organizacao #lista .corpo{padding:40px;justify-content:center;gap:14px}
+.cat-organizacao #lista h2{font:700 32px/1.2 'Playfair Display',Georgia,serif}
+.cat-organizacao #lista .preco{font-size:42px;margin-top:4px}
+.cat-organizacao #lista .comprar{padding:18px;font-size:16px}
+.cat-organizacao #lista .corpo::after{content:'Compra feita direto na loja parceira';font-size:13px;text-align:center}
+.og-titulo{margin:48px 0 24px;scroll-margin-top:16px}
+.og-medidas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.og-medidas li{border-top:2px solid var(--ouro);padding-top:16px;line-height:1.5;font-size:14px}
+.og-medidas b{display:block;font:700 22px 'Playfair Display',Georgia,serif;margin-bottom:6px}
+.og-dica{margin:32px 0 0;padding:18px 24px;background:var(--ouro-claro);border-radius:16px;line-height:1.5}
+.og-veja{margin-top:32px;background:var(--verde);color:var(--card);border-radius:24px;border-bottom:5px solid var(--ouro-claro);padding:26px 30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.og .og-veja h2{margin:0}
+.og-veja div{display:flex;flex-wrap:wrap;gap:10px}
+.og-veja button{min-height:48px;padding:0 26px;border:1px solid var(--ouro-claro);border-radius:99px;background:none;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
+.og-veja button:hover{background:var(--card);color:var(--verde)}
+@media(max-width:900px){
+ .og-medidas{grid-template-columns:1fr 1fr}
+ .cat-organizacao #lista article{grid-template-columns:1fr}
+ .cat-organizacao #lista :is(img,.og-foto){min-height:0;height:auto;aspect-ratio:4/3}
+}
+@media(max-width:760px){
+ .cat-organizacao .og-topo{padding:36px 20px 24px;border-radius:120px 120px 24px 24px/40px 40px 24px 24px}
+ .cat-organizacao #lista{margin-top:16px}
+ .cat-organizacao #lista .corpo{padding:22px 18px}
+ .cat-organizacao #lista h2{font-size:24px}
+ .cat-organizacao #lista .preco{font-size:32px}
+ .og-medidas{gap:18px 14px}
+ .og-veja{padding:22px 18px}.og-veja div{flex-direction:column;width:100%}
+ /* menu de baixo em duas linhas, para caber Organização */
+ .flutuante{grid-template-columns:repeat(3,1fr)!important}
+ .flutuante :is(button,a){padding-top:12px!important;padding-bottom:12px!important}
+ main{padding-bottom:calc(160px + env(safe-area-inset-bottom))!important}
+}
