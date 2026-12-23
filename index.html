@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="organizacao.css?v=1">
 <link rel="stylesheet" href="casa.css?v=1">
 <link rel="stylesheet" href="todos.css?v=1">
+<link rel="stylesheet" href="menu.css?v=1">
 <style>
 dialog{width:min(520px,92vw);max-height:85vh;border:1px solid #c6a15b;border-radius:20px;padding:26px;background:#fdf9ef;color:#263320;font-family:Inter,sans-serif;line-height:1.6}
 dialog::backdrop{background:rgba(16,41,30,.7)}
@@ -227,13 +228,22 @@ dialog .fechar{width:100%;margin-top:14px;padding:12px;border:1px solid #163b2b;
 <footer>Este site contém links de afiliado. Posso receber comissão, sem custo extra para você.</footer>
 </main>
 
-<nav class="flutuante" aria-label="Categorias">
-<button data-cat="Todos" aria-pressed="true">Início</button>
-<button data-cat="Casa">Casa</button>
-<button data-cat="Cozinha">Cozinha</button>
-<button data-cat="Bem-estar">Bem-estar</button>
-<button data-cat="Organização">Organização</button>
-<a href="#guias">Guias</a>
+<nav class="menu-mimo" aria-label="Menu principal">
+<div class="mm-fundo"></div>
+<div class="mm-painel" id="mm-painel">
+<h2>Categorias</h2>
+<div class="mm-grade">
+<button type="button" data-cat="Casa"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></i>Casa</button>
+<button type="button" data-cat="Cozinha"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 21V3c-4 2-4 9 0 11"/></svg></i>Cozinha</button>
+<button type="button" data-cat="Bem-estar"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S3 14 3 8a4.5 4.5 0 019-1 4.5 4.5 0 019 1c0 6-9 12-9 12z"/></svg></i>Bem-estar</button>
+<button type="button" data-cat="Organização"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></i>Organização</button>
+</div>
+</div>
+<div class="mm-barra">
+<button type="button" data-cat="Todos" aria-pressed="true"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Início</button>
+<button type="button" class="mm-centro" aria-expanded="false" aria-controls="mm-painel"><span><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>Categorias</button>
+<a href="#guias"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v14c-3-1-6 0-8 2-2-2-5-3-8-2zM12 7v14"/></svg>Guias</a>
+</div>
 </nav>
 
 <dialog id="contato" aria-labelledby="tContato">
@@ -283,7 +293,7 @@ const fixas = ["Casa", "Cozinha", "Bem-estar", "Organização"];
 const extras = [...new Set(produtos.map(p => p.cat))].filter(c => !fixas.includes(c));
 const menuLateral = document.querySelector("aside .fixo");
 const marcoMais = [...menuLateral.querySelectorAll(".secao")].pop();
-const menuCelular = document.querySelector(".flutuante");
+const menuCelular = document.querySelector(".mm-grade");
 extras.forEach(cat => {
   const b = document.createElement("button");
   b.dataset.cat = cat;
@@ -293,7 +303,6 @@ extras.forEach(cat => {
   menuCelular.append(b.cloneNode(true));
   document.querySelector(".filtros").append(b.cloneNode(true));
 });
-if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none", gridAutoFlow: "column", gridAutoColumns: "minmax(25%, 1fr)", overflowX: "auto" });
 </script>
 <script src="script.js?v=2"></script>
 <script src="guias.js?v=2"></script>
@@ -302,6 +311,7 @@ if (extras.length) Object.assign(menuCelular.style, { gridTemplateColumns: "none
 <script src="organizacao.js?v=1"></script>
 <script src="casa.js?v=1"></script>
 <script src="todos.js?v=2"></script>
+<script src="menu.js?v=1"></script>
 <script>document.getElementById("explorar").onclick = () => document.getElementById("achados").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });</script>
 </body>
 </html>
